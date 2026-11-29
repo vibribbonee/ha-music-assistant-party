@@ -9,7 +9,7 @@
           "token": "Long-lived token"
         },
         "data_description": {
-          "url": "Usually the server's address on port 8095, such as http://music.local:8095. Filled in from the Music Assistant integration when it is set up.",
+          "url": "The Music Assistant server's address, usually on port 8095. Filled in from the Music Assistant integration when it is set up.",
           "token": "A long-lived token from your Music Assistant server's settings."
         }
       },
