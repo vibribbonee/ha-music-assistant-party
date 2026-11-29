@@ -1,0 +1,46 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Music Assistant Party",
+        "description": "Connects to your Music Assistant server to follow its party mode: which player the party is on and the link guests use to join.",
+        "data": {
+          "url": "Server address",
+          "token": "Long-lived token"
+        },
+        "data_description": {
+          "url": "Usually http://<your-server>:8095. Filled in from the Music Assistant integration when it is set up.",
+          "token": "A long-lived token from your Music Assistant server's settings."
+        }
+      },
+      "reauth_confirm": {
+        "title": "New token needed",
+        "description": "Music Assistant no longer accepts the token. Enter a new one.",
+        "data": {
+          "token": "Long-lived token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach Music Assistant at this address.",
+      "invalid_auth": "Music Assistant did not accept this token."
+    },
+    "abort": {
+      "already_configured": "This server is already set up.",
+      "reauth_successful": "The new token works."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Party settings",
+        "data": {
+          "max_volume": "Maximum volume"
+        },
+        "data_description": {
+          "max_volume": "The party player is never set louder than this, also when someone turns it up in the app or on the speaker."
+        }
+      }
+    }
+  }
+}
