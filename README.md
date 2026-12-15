@@ -1,6 +1,10 @@
+<img src="custom_components/music_assistant_party/brand/icon.png" alt="" width="64" height="64" align="right">
+
 # Music Assistant Party
 
 Follow Music Assistant's party mode in Home Assistant: the player the party is on, the link guests use to join, a QR code for that link, and a volume limit so guests can't turn it all the way up.
+
+[![Add to Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=vibribbonee&repository=ha-music-assistant-party&category=integration)
 
 ## What you get
 
@@ -16,11 +20,15 @@ Playback state, the track and the cover come live from the Music Assistant integ
 
 ## Setup
 
-1. Install through the Home Assistant Marketplace (custom repository `vibribbonee/ha-music-assistant-party`, category Integration) and restart Home Assistant.
+1. Install with the button above (or add the custom repository in the Marketplace, category Integration) and restart Home Assistant.
 2. Add **Music Assistant Party** under **Settings → Devices & services**. The server address is filled in from the Music Assistant integration when it is set up; add a long-lived token from your Music Assistant server.
 3. Optionally set a **Maximum volume** under **Configure**.
 
 If the token stops working, Home Assistant asks for a new one under **Settings → Repairs**/**Devices & services**.
+
+## Contributing
+
+Pull requests are welcome. Describe the change and how you tested it.
 
 ## License
 
