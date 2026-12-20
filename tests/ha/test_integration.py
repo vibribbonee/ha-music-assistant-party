@@ -153,3 +153,17 @@ async def test_a_revoked_token_asks_for_a_new_one(hass, aioclient_mock):
     await hass.async_block_till_done()
     flows = hass.config_entries.flow.async_progress()
     assert [flow["context"]["source"] for flow in flows] == ["reauth"]
+
+
+async def test_unloads_cleanly_and_sets_up_again(hass, server):
+    from homeassistant.config_entries import ConfigEntryState
+
+    entry = await _setup(hass)
+    assert hass.states.get(PARTY).state == "idle"
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert entry.state is ConfigEntryState.NOT_LOADED
+    assert hass.states.get(PARTY).state == "unavailable"
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert hass.states.get(PARTY).state == "idle"
