@@ -3,13 +3,13 @@
     "step": {
       "user": {
         "title": "Music Assistant Party",
-        "description": "Connects to your Music Assistant server to follow its party mode: which player the party is on and the link guests use to join.",
+        "description": "Follows Music Assistant's party mode: the player and the guest link.",
         "data": {
           "url": "Server address",
           "token": "Long-lived token"
         },
         "data_description": {
-          "url": "The Music Assistant server's address, usually on port 8095. Filled in from the Music Assistant integration when it is set up.",
+          "url": "Usually port 8095. Filled in from the Music Assistant integration.",
           "token": "A long-lived token from your Music Assistant server's settings."
         }
       },
@@ -38,7 +38,7 @@
           "max_volume": "Maximum volume"
         },
         "data_description": {
-          "max_volume": "The party player is never set louder than this, also when someone turns it up in the app or on the speaker."
+          "max_volume": "The party player never goes louder than this."
         }
       }
     }
