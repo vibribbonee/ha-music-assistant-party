@@ -70,7 +70,9 @@ class PartyPlayer(CoordinatorEntity[PartyCoordinator], MediaPlayerEntity):
     def state(self):
         target = self._target()
         if target is None:
-            return MediaPlayerState.IDLE if self.available else None
+            # Without the Music Assistant integration the playback state is unknown:
+            # "on" says the party is there without claiming it is idle.
+            return MediaPlayerState.ON if self.available else None
         try:
             return MediaPlayerState(target.state)
         except ValueError:

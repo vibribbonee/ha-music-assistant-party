@@ -128,7 +128,7 @@ async def test_volume_is_capped_even_when_raised_on_the_speaker(hass, server):
 
 async def test_works_without_the_music_assistant_integration(hass, server):
     await _setup(hass)
-    assert hass.states.get(PARTY).state == "idle"
+    assert hass.states.get(PARTY).state == "on"
     await hass.services.async_call("media_player", "media_next_track", {"entity_id": PARTY}, blocking=True)
     await hass.services.async_call("media_player", "volume_set", {"entity_id": PARTY, "volume_level": 0.25},
                                    blocking=True)
@@ -159,11 +159,11 @@ async def test_unloads_cleanly_and_sets_up_again(hass, server):
     from homeassistant.config_entries import ConfigEntryState
 
     entry = await _setup(hass)
-    assert hass.states.get(PARTY).state == "idle"
+    assert hass.states.get(PARTY).state == "on"
     assert await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()
     assert entry.state is ConfigEntryState.NOT_LOADED
     assert hass.states.get(PARTY).state == "unavailable"
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
-    assert hass.states.get(PARTY).state == "idle"
+    assert hass.states.get(PARTY).state == "on"
